@@ -1,0 +1,215 @@
+<html>
+  <head>
+    <title>mlkem test</title>
+  </head>
+  <body>
+    <script type="module">
+    import {
+      createMlKem1024,
+      createMlKem1024Decapsulator,
+      createMlKem1024Encapsulator,
+      createMlKem512,
+      createMlKem512Decapsulator,
+      createMlKem512Encapsulator,
+      createMlKem768,
+      createMlKem768Decapsulator,
+      createMlKem768Encapsulator,
+      deriveMlKem1024KeyPair,
+      deriveMlKem512KeyPair,
+      deriveMlKem768KeyPair,
+      expandMlKem1024PrivateKey,
+      expandMlKem512PrivateKey,
+      expandMlKem768PrivateKey,
+      generateMlKem1024Decapsulator,
+      generateMlKem1024KeyPair,
+      generateMlKem512Decapsulator,
+      generateMlKem512KeyPair,
+      generateMlKem768Decapsulator,
+      generateMlKem768KeyPair,
+    } from "./src/mlkem.js";
+
+    function isEqual(x, y) {
+      if (x.length !== y.length) {
+        return false;
+      }
+      for (let i = 0; i < x.length; i++) {
+        if (x[i] !== y[i]) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    async function doMlKem(suite) {
+      try {
+        // generateKeyPair/encap/decap
+        const [pkR, skR] = await suite.generateKeyPair();
+        const sender = await suite.createEncapsulator(pkR);
+        const [ct, ssS] = await sender.encap();
+        const recipient = await suite.createDecapsulator(skR);
+        const ssR = await recipient.decap(ct);
+        if (!isEqual(ssS, ssR)) {
+          return false;
+        }
+
+        // deriveKeyPair
+        const seed = new Uint8Array(64);
+        globalThis.crypto.getRandomValues(seed);
+        const [dPkR, dSkR] = await suite.deriveKeyPair(seed);
+        const [dPkR2, dSkR2] = await suite.deriveKeyPair(seed);
+        if (
+          !isEqual(dPkR, dPkR2) || !isEqual(dSkR, dSkR2) || !isEqual(dSkR, seed)
+        ) {
+          return false;
+        }
+
+        // a decapsulator created from a private key in the expanded form
+        const expanded = await suite.expandPrivateKey(skR);
+        const eRecipient = await suite.createDecapsulator(expanded);
+        if (!isEqual(await eRecipient.decap(ct), ssS)) {
+          return false;
+        }
+        eRecipient.destroy();
+
+        // native (default) and useWebCrypto: false interoperate
+        const jsSender = await suite.createEncapsulator(pkR, {
+          useWebCrypto: false,
+        });
+        const jsRecipient = await suite.createDecapsulator(skR, {
+          useWebCrypto: false,
+        });
+        if (!isEqual(await jsRecipient.decap(ct), ssS)) {
+          return false;
+        }
+        const [jsCt, jsSs] = await jsSender.encap();
+        if (!isEqual(await recipient.decap(jsCt), jsSs)) {
+          return false;
+        }
+        jsRecipient.destroy();
+
+        // a decapsulator with a key pair which it generated
+        const [gPkR, gRecipient] = await suite.generateDecapsulator();
+        const [gCt, gSs] = await (await suite.createEncapsulator(gPkR)).encap();
+        if (!isEqual(await gRecipient.decap(gCt), gSs)) {
+          return false;
+        }
+        gRecipient.destroy();
+
+        // the deprecated API, which takes the keys in every call
+
+        const legacy = await suite.createLegacy();
+
+        const [lPk, lSk] = legacy.generateKeyPair();
+
+        const [lCt, lSs] = legacy.encap(lPk);
+
+        const lRecipient = await suite.createDecapsulator(lSk);
+
+        if (
+          !isEqual(legacy.decap(lCt, lSk), lSs) ||
+          !isEqual(legacy.decap(ct, expanded), ssS) ||
+          !isEqual(await lRecipient.decap(lCt), lSs)
+        ) {
+          return false;
+        }
+
+        lRecipient.destroy();
+
+        // destroy
+        recipient.destroy();
+        let destroyed = false;
+        try {
+          await recipient.decap(ct);
+        } catch (_e) {
+          destroyed = true;
+        }
+        if (!destroyed) {
+          return false;
+        }
+      } catch (_e) {
+        return false;
+      }
+      return true;
+    }
+
+    globalThis.run = async () => {
+      let pass = 0;
+      let fail = 0;
+
+      for (
+        const suite of [
+          {
+            generateKeyPair: generateMlKem512KeyPair,
+            deriveKeyPair: deriveMlKem512KeyPair,
+            expandPrivateKey: expandMlKem512PrivateKey,
+            createEncapsulator: createMlKem512Encapsulator,
+            createDecapsulator: createMlKem512Decapsulator,
+            generateDecapsulator: generateMlKem512Decapsulator,
+            createLegacy: createMlKem512,
+          },
+          {
+            generateKeyPair: generateMlKem768KeyPair,
+            deriveKeyPair: deriveMlKem768KeyPair,
+            expandPrivateKey: expandMlKem768PrivateKey,
+            createEncapsulator: createMlKem768Encapsulator,
+            createDecapsulator: createMlKem768Decapsulator,
+            generateDecapsulator: generateMlKem768Decapsulator,
+            createLegacy: createMlKem768,
+          },
+          {
+            generateKeyPair: generateMlKem1024KeyPair,
+            deriveKeyPair: deriveMlKem1024KeyPair,
+            expandPrivateKey: expandMlKem1024PrivateKey,
+            createEncapsulator: createMlKem1024Encapsulator,
+            createDecapsulator: createMlKem1024Decapsulator,
+            generateDecapsulator: generateMlKem1024Decapsulator,
+            createLegacy: createMlKem1024,
+          },
+        ]
+      ) {
+        if (await doMlKem(suite)) {
+          pass++;
+        } else {
+          fail++;
+        }
+      }
+      document.getElementById("pass").innerHTML = pass;
+      document.getElementById("fail").innerHTML = fail;
+    };
+
+    globalThis.reset = () => {
+      document.getElementById("pass").innerHTML = "-";
+      document.getElementById("fail").innerHTML = "-";
+    };
+    </script>
+
+    <h1>
+      <a href="https://github.com/dajiaji/webpqc"
+      >mlkem</a> test
+    </h1>
+
+    <div id="operation">
+      <button type="button" onclick="run()">run</button>
+      <button type="button" onclick="reset()">reset</button>
+    </div>
+
+    <br />
+
+    <div id="test">
+      <table>
+        <tr>
+          <th>
+            <font color="green">pass:</font>
+          </th>
+          <td id="pass">-</td>
+        </tr>
+        <tr>
+          <th>
+            <font color="red">fail:</font>
+          </th>
+          <td id="fail">-</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

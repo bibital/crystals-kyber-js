@@ -1,0 +1,381 @@
+<html>
+  <head>
+    <title>hybridkem test</title>
+  </head>
+  <body>
+    <script type="module">
+    import {
+      createHybridKemDecapsulator,
+      createHybridKemEncapsulator,
+      createP256Decapsulator,
+      createP256Encapsulator,
+      createP384Decapsulator,
+      createP384Encapsulator,
+      createX25519Decapsulator,
+      createX25519Encapsulator,
+      deriveHybridKemKeyPair,
+      deriveP256KeyPair,
+      deriveP384KeyPair,
+      deriveX25519KeyPair,
+      generateHybridKemKeyPair,
+      HybridKemError,
+      x25519,
+    } from "./src/hybridkem.js";
+    // The post-quantum component, which is not a part of the package: the
+    // package of ML-KEM, built as this one is.
+    import {
+      createMlKem1024Decapsulator,
+      createMlKem1024Encapsulator,
+      createMlKem768Decapsulator,
+      createMlKem768Encapsulator,
+      deriveMlKem1024KeyPair,
+      deriveMlKem768KeyPair,
+    } from "./src/mlkem.js";
+
+    function isEqual(x, y) {
+      if (x.length !== y.length) {
+        return false;
+      }
+      for (let i = 0; i < x.length; i++) {
+        if (x[i] !== y[i]) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function hex(bytes) {
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) {
+        s += (bytes[i] | 256).toString(16).slice(1);
+      }
+      return s;
+    }
+
+    function fromHex(s) {
+      const bytes = new Uint8Array(s.length / 2);
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(s.slice(2 * i, 2 * i + 2), 16);
+      }
+      return bytes;
+    }
+
+    // SHA-256 by the runtime, in hexadecimal.
+    async function sha256(bytes) {
+      return hex(
+        new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes)),
+      );
+    }
+
+    const ML_KEM_768 = {
+      derive: deriveMlKem768KeyPair,
+      createEncapsulator: createMlKem768Encapsulator,
+      createDecapsulator: createMlKem768Decapsulator,
+    };
+    const ML_KEM_1024 = {
+      derive: deriveMlKem1024KeyPair,
+      createEncapsulator: createMlKem1024Encapsulator,
+      createDecapsulator: createMlKem1024Decapsulator,
+    };
+
+    // The hybrid KEMs, with the eighth test vector of each in
+    // draft-irtf-cfrg-concrete-hybrid-kems-04, Appendix B: the seed is 32 octets
+    // of 0x07, and the randomness is octets of 0x6b. `pk` and `ct` are SHA-256 of
+    // the public key and of the ciphertext, computed with another
+    // implementation, and `ss` is the shared secret.
+    const SUITES = {
+      "MLKEM768-X25519": {
+        pq: ML_KEM_768,
+        derive: deriveX25519KeyPair,
+        createEncapsulator: createX25519Encapsulator,
+        createDecapsulator: createX25519Decapsulator,
+        pkSize: 1216,
+        ctSize: 1120,
+        randomnessSize: 64,
+        // The X25519 part of a public key and of a ciphertext.
+        x25519Size: 32,
+        pk: "74943b4ecd441ec7f92d22c3fb377a29cd7fb96687efda8fae74ae2219a1c279",
+        ct: "55b3619873d0c800e832fc9a7fd98f4d7c58d397748f3b22061b75632689e39b",
+        ss: "eae6cff2b4d6971efa91c6333986693db4f5c46207af27ce6f5964c0eb4aef50",
+      },
+      "MLKEM768-P256": {
+        pq: ML_KEM_768,
+        derive: deriveP256KeyPair,
+        createEncapsulator: createP256Encapsulator,
+        createDecapsulator: createP256Decapsulator,
+        pkSize: 1249,
+        ctSize: 1153,
+        randomnessSize: 160,
+        pk: "3e007f14c24b94d5908170a9c6978323db3c469f8d803fc0729b2ec61a8daccb",
+        ct: "27e1484d79c0fc5b4cb199c86f23093f8a1dec19802c5021dcf8fd997b6021f6",
+        ss: "5f8deab6c11f05ee208ba968d28917f8219ba2c0c30d41651c3382f4d56483c6",
+      },
+      "MLKEM1024-P384": {
+        pq: ML_KEM_1024,
+        derive: deriveP384KeyPair,
+        createEncapsulator: createP384Encapsulator,
+        createDecapsulator: createP384Decapsulator,
+        pkSize: 1665,
+        ctSize: 1665,
+        randomnessSize: 80,
+        pk: "f7182fa70ff38f82bc48a28133949ce6888c79e636093437cc5dfb949e0df276",
+        ct: "4f5c59bfa1c25e3d85a6f5e5814f3f4de04ff8b42acddb64eca279ce39cc18e9",
+        ss: "0e5a2eb3ae0f3af82978e6a71b5e2a0830850af49d877a0deec5144061ce44f0",
+      },
+    };
+
+    // u-coordinates of X25519, in little-endian order.
+    const X25519_PARTS = [
+      // of low order, for which X25519 gives zero: 0, 1, the two points of
+      // order 8, and p - 1, p and p + 1 for p = 2^255 - 19
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "0100000000000000000000000000000000000000000000000000000000000000",
+      "e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800",
+      "5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157",
+      "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      // the first of them with the bit which is not of the u-coordinate
+      "0000000000000000000000000000000000000000000000000000000000000080",
+      // not canonical: p + 2 and p + 18, which are 2 and 18
+      "efffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      // 9 and 2^255 - 1 with the bit which is not of the u-coordinate
+      "0900000000000000000000000000000000000000000000000000000000000080",
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      // canonical: 2 and p - 2
+      "0200000000000000000000000000000000000000000000000000000000000000",
+      "ebffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    ];
+
+    // X25519 in TypeScript where the runtime has none, and in TypeScript only.
+    const FALLBACK = { x25519 };
+    const JS = { useWebCrypto: false, x25519 };
+
+    // What is tested for each path: a hybrid KEM, with each of the options.
+    const PATHS = {
+      "/mlkem768-x25519": [
+        "MLKEM768-X25519",
+        [undefined, { useWebCrypto: true }, FALLBACK, JS],
+      ],
+      // For a runtime whose Web Cryptography API has no X25519.
+      "/mlkem768-x25519/x25519": ["MLKEM768-X25519", [FALLBACK, JS]],
+      "/mlkem768-p256": ["MLKEM768-P256", [undefined, { useWebCrypto: true }]],
+      "/mlkem1024-p384": ["MLKEM1024-P384", [undefined, { useWebCrypto: true }]],
+    };
+
+    function describe(opts) {
+      return opts === undefined
+        ? "no options"
+        : `useWebCrypto: ${opts.useWebCrypto}, x25519: ${
+          opts.x25519 !== undefined
+        }`;
+    }
+
+    async function mustReject(fn, what) {
+      try {
+        await fn();
+      } catch (e) {
+        if (e instanceof HybridKemError && e.name === "HybridKemError") {
+          return;
+        }
+        throw new Error(`${what} was rejected with another error: ${e}`);
+      }
+      throw new Error(`${what} was accepted.`);
+    }
+
+    async function testSuite(name, opts, others) {
+      const suite = SUITES[name];
+      const derive = (seed, o) =>
+        deriveHybridKemKeyPair(seed, suite.pq.derive, suite.derive, o);
+      const createEncapsulator = (pk, o) =>
+        createHybridKemEncapsulator(
+          pk,
+          suite.pq.createEncapsulator,
+          suite.createEncapsulator,
+          o,
+        );
+      const createDecapsulator = (sk, o) =>
+        createHybridKemDecapsulator(
+          sk,
+          suite.pq.createDecapsulator,
+          suite.createDecapsulator,
+          o,
+        );
+
+      // the test vector: deriveKeyPair/encap with a seed/decap
+      const seed = new Uint8Array(32).fill(0x07);
+      const [vPk, vSk] = await derive(seed, opts);
+      if (vPk.length !== suite.pkSize || await sha256(vPk) !== suite.pk) {
+        throw new Error("The public key of the test vector mismatches.");
+      }
+      if (!isEqual(vSk, seed)) {
+        throw new Error("The private key is not the seed.");
+      }
+      const vSender = await createEncapsulator(vPk, opts);
+      if (vSender.alg !== name) {
+        throw new Error("The name of the encapsulator is wrong.");
+      }
+      const [vCt, vSs] = await vSender.encap({
+        seed: new Uint8Array(suite.randomnessSize).fill(0x6b),
+      });
+      if (vCt.length !== suite.ctSize || await sha256(vCt) !== suite.ct) {
+        throw new Error("The ciphertext of the test vector mismatches.");
+      }
+      if (hex(vSs) !== suite.ss) {
+        throw new Error("The shared secret of the test vector mismatches.");
+      }
+      const vRecipient = await createDecapsulator(vSk, opts);
+      if (vRecipient.alg !== name) {
+        throw new Error("The name of the decapsulator is wrong.");
+      }
+      if (hex(await vRecipient.decap(vCt)) !== suite.ss) {
+        throw new Error("The decapsulated test vector mismatches.");
+      }
+
+      // generateKeyPair/encap/decap
+      const [pkR, skR] = await generateHybridKemKeyPair(
+        suite.pq.derive,
+        suite.derive,
+        opts,
+      );
+      if (pkR.length !== suite.pkSize || skR.length !== 32) {
+        throw new Error("The sizes of the generated key pair are wrong.");
+      }
+      const sender = await createEncapsulator(pkR, opts);
+      const [ct, ssS] = await sender.encap();
+      if (ct.length !== suite.ctSize || ssS.length !== 32) {
+        throw new Error("The sizes of the ciphertext are wrong.");
+      }
+      const recipient = await createDecapsulator(skR, opts);
+      if (!isEqual(await recipient.decap(ct), ssS)) {
+        throw new Error("The two shared secrets mismatch.");
+      }
+
+      // the same keys with each of the other options
+      for (const other of others) {
+        const oRecipient = await createDecapsulator(skR, other);
+        if (!isEqual(await oRecipient.decap(ct), ssS)) {
+          throw new Error(`The ciphertext mismatches with ${describe(other)}.`);
+        }
+        oRecipient.destroy();
+        const [oCt, oSs] = await (await createEncapsulator(pkR, other)).encap();
+        if (!isEqual(await recipient.decap(oCt), oSs)) {
+          throw new Error(`The ciphertext with ${describe(other)} mismatches.`);
+        }
+      }
+
+      // X25519 parts which RFC 7748 takes, and which the runtimes do not all
+      // take: X25519 in TypeScript tells what they give
+      if (suite.x25519Size !== undefined) {
+        const jsRecipient = await createDecapsulator(skR, JS);
+        const randomness = new Uint8Array(suite.randomnessSize).fill(0x6b);
+        for (const part of X25519_PARTS) {
+          const u = fromHex(part);
+          const forged = ct.slice();
+          forged.set(u, forged.length - u.length);
+          if (
+            !isEqual(await recipient.decap(forged), await jsRecipient.decap(forged))
+          ) {
+            throw new Error(`The ciphertext with ${part} mismatches.`);
+          }
+          const weak = pkR.slice();
+          weak.set(u, weak.length - u.length);
+          const weakSender = await createEncapsulator(weak, opts);
+          const [wCt, wSs] = await weakSender.encap({ seed: randomness });
+          const [jCt, jSs] = await (await createEncapsulator(weak, JS)).encap({
+            seed: randomness,
+          });
+          if (!isEqual(wCt, jCt) || !isEqual(wSs, jSs)) {
+            throw new Error(`The public key with ${part} mismatches.`);
+          }
+          const [rCt, rSs] = await weakSender.encap();
+          if (rCt.length !== suite.ctSize || rSs.length !== 32) {
+            throw new Error(
+              `The sizes with the public key with ${part} are wrong.`,
+            );
+          }
+        }
+        jsRecipient.destroy();
+      }
+
+      // what is not a key or a ciphertext
+      await mustReject(
+        () => createEncapsulator(pkR.subarray(1), opts),
+        "A public key of another size",
+      );
+      await mustReject(
+        () => createDecapsulator(skR.subarray(1), opts),
+        "A private key of another size",
+      );
+      await mustReject(
+        () => recipient.decap(ct.subarray(1)),
+        "A ciphertext of another size",
+      );
+
+      // destroy
+      vRecipient.destroy();
+      recipient.destroy();
+      await mustReject(() => recipient.decap(ct), "A destroyed decapsulator");
+    }
+
+    globalThis.run = async () => {
+      let pass = 0;
+      let fail = 0;
+
+      for (const [path, [name, modes]] of Object.entries(PATHS)) {
+        let ok = true;
+        for (const opts of modes) {
+          try {
+            await testSuite(name, opts, modes);
+          } catch (e) {
+            console.error(`${path}: ${describe(opts)}: ${e.message}`);
+            ok = false;
+          }
+        }
+        if (ok) {
+          pass++;
+        } else {
+          fail++;
+        }
+      }
+      document.getElementById("pass").innerHTML = pass;
+      document.getElementById("fail").innerHTML = fail;
+    };
+
+    globalThis.reset = () => {
+      document.getElementById("pass").innerHTML = "-";
+      document.getElementById("fail").innerHTML = "-";
+    };
+    </script>
+
+    <h1>
+      <a href="https://github.com/dajiaji/webpqc"
+      >hybridkem</a> test
+    </h1>
+
+    <div id="operation">
+      <button type="button" onclick="run()">run</button>
+      <button type="button" onclick="reset()">reset</button>
+    </div>
+
+    <br />
+
+    <div id="test">
+      <table>
+        <tr>
+          <th>
+            <font color="green">pass:</font>
+          </th>
+          <td id="pass">-</td>
+        </tr>
+        <tr>
+          <th>
+            <font color="red">fail:</font>
+          </th>
+          <td id="fail">-</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

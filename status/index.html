@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>State of PQC in Web Runtimes | webpqc</title>
+    <meta
+      name="description"
+      content="Which JavaScript runtimes have ML-KEM, ML-DSA and SLH-DSA in the Web Cryptography API, probed by calling it, and what webpqc does on each of them."
+    />
+    <script>
+      {
+        const root = document.documentElement;
+        let theme = null;
+        let lang = null;
+        try {
+          theme = localStorage.getItem("theme");
+          lang = localStorage.getItem("lang");
+        } catch {
+          // storage is not available
+        }
+        if (theme === "light") root.dataset.theme = "light";
+        // The one chosen on the page, or else the one of the browser.
+        const auto = (navigator.languages ?? [navigator.language])
+            .some((l) => /^ja\b/i.test(l ?? ""))
+          ? "ja"
+          : "en";
+        root.lang = root.dataset.lang = lang === "en" || lang === "ja"
+          ? lang
+          : auto;
+      }
+    </script>
+    <link rel="icon" type="image/png" href="./webpqc-logo.png" />
+    <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --bg-elev: #17191c;
+      --panel: #1c1f23;
+      --panel-2: #22262b;
+      --fg: #e7e9ec;
+      --muted: #8d949c;
+      --line: #2a2e34;
+      --line-soft: #23272c;
+      --accent: #3fb6ff;
+      --accent-soft: rgba(63, 182, 255, 0.12);
+      --yes-bg: rgba(52, 199, 116, 0.14);
+      --yes-fg: #6ee39b;
+      --partial-bg: rgba(240, 184, 64, 0.14);
+      --partial-fg: #f2c564;
+      --no-bg: rgba(255, 255, 255, 0.05);
+      --no-fg: #8d949c;
+      --fail-bg: rgba(248, 81, 73, 0.15);
+      --fail-fg: #ff8f87;
+      --you: rgba(63, 182, 255, 0.08);
+      --glow: rgba(63, 182, 255, 0.08);
+      --header-bg: rgba(17, 18, 20, 0.72);
+      --lead: #b9bfc6;
+      --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+        0 12px 32px rgba(0, 0, 0, 0.35);
+      --row-hover: rgba(255, 255, 255, 0.02);
+      --cell-hover: rgba(255, 255, 255, 0.04);
+      --radius: 14px;
+      --gutter: clamp(16px, 5vw, 64px);
+      /* How much the logos show through, on both themes. */
+      --logo-opacity: 0.32;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --bg-elev: #ffffff;
+      --panel: #f1f3f6;
+      --panel-2: #e9ecf0;
+      --fg: #16181c;
+      --muted: #5f6873;
+      --line: #dde1e6;
+      --line-soft: #e8ebef;
+      --accent: #0a84d6;
+      --accent-soft: rgba(10, 132, 214, 0.08);
+      --yes-bg: #e3f6ea;
+      --yes-fg: #17703a;
+      --partial-bg: #fdf1d3;
+      --partial-fg: #8a5a00;
+      --no-bg: #f0f2f5;
+      --no-fg: #6b7380;
+      --fail-bg: #fde4e2;
+      --fail-fg: #b42318;
+      --you: rgba(10, 132, 214, 0.06);
+      --glow: rgba(10, 132, 214, 0.07);
+      --header-bg: rgba(247, 248, 250, 0.78);
+      --lead: #4a525c;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04),
+        0 12px 32px rgba(16, 24, 40, 0.06);
+      --row-hover: rgba(16, 24, 40, 0.025);
+      --cell-hover: rgba(16, 24, 40, 0.05);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      background: var(--bg);
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(
+          1200px 480px at 50% -200px,
+          var(--glow),
+          transparent 70%
+        ),
+        var(--bg);
+      color: var(--fg);
+      /* The hero is as wide as the window, scrollbar included. */
+      overflow-x: clip;
+      font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .site-header {
+      backdrop-filter: saturate(160%) blur(12px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--line-soft);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .site-header .bar,
+    main {
+      margin: 0 auto;
+      max-width: 1280px;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+    .site-header .bar {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+      height: 64px;
+      justify-content: space-between;
+    }
+    .brand {
+      align-items: center;
+      color: var(--fg);
+      display: inline-flex;
+      font-weight: 600;
+      gap: 10px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: opacity 0.2s, visibility 0.2s;
+    }
+    /* A link to the top, which is hidden until the logo and the title of the
+       page have gone under the header. It keeps its place, so that the
+       buttons stay on the right. */
+    .brand[aria-hidden="true"] {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .brand:hover span {
+      color: var(--accent);
+    }
+    .brand span {
+      transition: color 0.15s;
+    }
+    /* As faded as the logo of the hero. */
+    .brand img {
+      display: block;
+      flex: none;
+      height: 36px;
+      opacity: var(--logo-opacity);
+      width: auto;
+    }
+    .brand span {
+      color: var(--fg);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    /* No room for the title on a narrow screen: the logo only. */
+    @media (max-width: 680px) {
+      .brand span {
+        display: none;
+      }
+    }
+    .nobr {
+      white-space: nowrap;
+    }
+    /* The Japanese titles are broken only where they have <wbr>. */
+    :root[data-lang="ja"] h1,
+    :root[data-lang="ja"] .brand span {
+      word-break: keep-all;
+    }
+    :root[data-lang="ja"] h1 {
+      font-size: clamp(30px, 5vw, 52px);
+    }
+    /* Japanese is broken between phrases, not anywhere. */
+    :root[data-lang="ja"] .lead,
+    :root[data-lang="ja"] thead th {
+      word-break: auto-phrase;
+    }
+    .actions {
+      align-items: center;
+      display: flex;
+      gap: 8px;
+    }
+    .github,
+    .theme,
+    .lang {
+      align-items: center;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      display: inline-flex;
+      height: 34px;
+      justify-content: center;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      width: 34px;
+    }
+    .github:hover,
+    .github:focus-visible,
+    .theme:hover,
+    .theme:focus-visible,
+    .lang:hover,
+    .lang:focus-visible {
+      background: var(--panel);
+      border-color: var(--muted);
+      color: var(--fg);
+    }
+    .github svg,
+    .theme svg {
+      display: block;
+      fill: currentColor;
+    }
+    /* The text of the language which is not shown. */
+    :root[data-lang="ja"] [data-l="en"],
+    :root:not([data-lang="ja"]) [data-l="ja"] {
+      display: none !important;
+    }
+    .lang {
+      flex: none;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      width: auto !important;
+      padding: 0 10px 0 11px !important;
+    }
+    .lang svg {
+      display: block;
+      fill: currentColor;
+      flex: none;
+    }
+    .lang .chevron {
+      transition: transform 0.15s;
+    }
+    .lang[aria-expanded="true"] {
+      background: var(--panel);
+      border-color: var(--muted);
+      color: var(--fg);
+    }
+    .lang[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+    .lang-menu {
+      position: relative;
+    }
+    .menu {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      list-style: none;
+      margin: 0;
+      min-width: 200px;
+      padding: 6px;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 20;
+    }
+    .menu[hidden] {
+      display: none;
+    }
+    .menu button {
+      align-items: center;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      font: inherit;
+      font-size: 13px;
+      gap: 8px;
+      padding: 7px 10px;
+      text-align: left;
+      width: 100%;
+    }
+    .menu button::before {
+      content: "";
+      flex: none;
+      width: 14px;
+    }
+    .menu button[aria-checked="true"]::before {
+      color: var(--accent);
+      content: "✓";
+    }
+    .menu button:hover,
+    .menu button:focus-visible {
+      background: var(--panel);
+      outline: none;
+    }
+    /* The icon of the theme which a click switches to. */
+    :root[data-theme="dark"] .theme .moon,
+    :root[data-theme="light"] .theme .sun {
+      display: none;
+    }
+    main {
+      padding-bottom: 80px;
+      padding-top: 0;
+    }
+    /* The title and the lead in the middle of the hero, and the logo on the
+       left third, under the start of the title. The hero spans the whole
+       width of the window, out of the column of main, but its content is at
+       most 1440px wide, so that on a wide window the logo stays near the
+       title rather than going to the left edge. */
+    .hero {
+      align-items: center;
+      column-gap: clamp(24px, 3vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding: clamp(20px, 3vw, 40px) max(var(--gutter), calc(50vw - 720px));
+    }
+    /* Whatever goes below the hero is cut off at the top of the tabs. */
+    .hero {
+      clip-path: inset(-100vh -100vw 0 -100vw);
+    }
+    /* The logo is on the inner side of its column, next to the title: 1.7
+       times min(85%, 360px) wide, with the same centre as one of that width
+       at the end of the column would have. Its top goes a little under the
+       header, and its bottom as much under the tabs. */
+    .hero-logo {
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+      margin-right: max(-29.75%, -126px);
+      margin-bottom: calc(-1 * clamp(20px, 3vw, 40px) - 28px);
+      margin-top: calc(-1 * clamp(20px, 3vw, 40px) - 28px);
+      max-width: 612px;
+      width: 144.5%;
+    }
+    /* The title and the lead go over the logo, which is faded so that they
+       stay readable. */
+    .hero-logo img {
+      opacity: var(--logo-opacity);
+    }
+    .hero-logo img {
+      display: block;
+      height: auto;
+      width: 100%;
+    }
+    .hero-text {
+      container-type: inline-size;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      position: relative;
+      text-align: center;
+    }
+    .hero p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* The title on one line, as large as the width of the column lets it. */
+    .hero h1 {
+      font-size: min(4.1cqi, 76px);
+      white-space: nowrap;
+    }
+    :root[data-lang="ja"] .hero h1 {
+      font-size: min(3.05cqi, 64px);
+    }
+    .hero-text > :last-child {
+      margin-bottom: 0;
+    }
+    /* No room for two columns on a narrow screen: the logo above the text,
+       and the title on as many lines as it needs. */
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-logo {
+        align-self: center;
+        justify-self: center;
+        margin: 0 0 16px;
+        max-width: 160px;
+      }
+      .hero-text {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .hero h1,
+      :root[data-lang="ja"] .hero h1 {
+        font-size: clamp(30px, 8vw, 44px);
+        white-space: normal;
+      }
+    }
+    h1 {
+      color: var(--fg);
+      font-size: clamp(34px, 6vw, 60px);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 40px 0 0;
+    }
+    /* The tabs which switch between the two sets of tables. */
+    /* The line under the tabs is a shadow inside the box rather than a
+       border, so that the line of the selected tab covers it without going
+       out of the box: the tabs scroll sideways on a narrow screen, and
+       never up and down. */
+    .tabs {
+      box-shadow: inset 0 -1px var(--line);
+      display: flex;
+      gap: 4px;
+      margin: 0 0 28px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .tabs [role="tab"] {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      flex: none;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 16px 12px;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tabs [role="tab"]:hover {
+      color: var(--fg);
+    }
+    .tabs [role="tab"]:focus-visible {
+      border-radius: 6px 6px 0 0;
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .tabs [role="tab"][aria-selected="true"] {
+      border-bottom-color: var(--accent);
+      color: var(--fg);
+    }
+    [role="tabpanel"][hidden],
+    [data-bundle][hidden],
+    [data-bundle-verified][hidden],
+    [data-perf][hidden],
+    [data-perf-if][hidden],
+    [data-perf-switch][hidden],
+    [data-bundle-if][hidden] {
+      display: none;
+    }
+    /* The choice of the compression of the sizes, and of the runtime of the
+       performance. */
+    .switch {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: inline-flex;
+      gap: 2px;
+      margin: 8px 0 0;
+      padding: 3px;
+    }
+    .switch button {
+      background: none;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 14px;
+    }
+    .switch button:hover {
+      color: var(--fg);
+    }
+    .switch button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .switch button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    /* A runtime which the benchmark did not run on. */
+    .switch button:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+    .switch button:disabled:hover {
+      color: var(--muted);
+    }
+    .sizes td,
+    .sizes th[scope="rowgroup"] {
+      padding: 6px 14px;
+    }
+    .sizes th[scope="rowgroup"] {
+      background: var(--bg-elev);
+      text-align: left;
+      vertical-align: top;
+    }
+    .sizes .num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .sizes .role {
+      color: var(--muted);
+      text-align: left;
+    }
+    .sizes .strong {
+      font-weight: 600;
+    }
+    .sizes .muted {
+      color: var(--muted);
+    }
+    .sizes thead th {
+      padding: 8px 14px;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    .hero p {
+      max-width: 760px;
+    }
+    .note {
+      margin-top: 12px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    code {
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
+      font: 12.5px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas,
+        monospace;
+      padding: 1px 5px;
+    }
+    .lead {
+      color: var(--lead);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-wrap: balance;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .scroll {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 16px 0 10px;
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    th,
+    td {
+      border-bottom: 1px solid var(--line-soft);
+      padding: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    /* The tint of the row under the pointer is laid over the background
+       of each cell, so that the headers of the rows, which stay at the
+       left when the table is scrolled sideways, stay opaque. */
+    tbody tr:hover td,
+    tbody tr:hover th[scope="row"] {
+      background-image: linear-gradient(var(--row-hover), var(--row-hover));
+    }
+    thead th {
+      background: var(--panel);
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 8px 6px;
+      vertical-align: bottom;
+      white-space: normal;
+    }
+    /* The tables of the browsers and of the servers have their columns of
+       the same width, at least, so that they line up. */
+    thead th[scope="col"]:not(:first-child) {
+      min-width: 92px;
+    }
+    thead th small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
+    /* What checks this browser, which is not done until it is pressed: no
+       taller than a line of the small text, as the dates of the others. */
+    thead th small button.check {
+      background: var(--accent-soft);
+      border: 0;
+      border-radius: 999px;
+      color: var(--accent);
+      cursor: pointer;
+      display: block;
+      font: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 12px;
+      margin: 1px auto 0;
+      padding: 0 7px;
+    }
+    thead th small button.check:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    thead th small button.check:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    thead th small button.check:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+    thead th small button.check:disabled:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    th[scope="row"],
+    th[scope="rowgroup"],
+    thead tr:first-child th:first-child {
+      background: var(--bg-elev);
+      left: 0;
+      padding: 7px 14px;
+      position: sticky;
+      text-align: left;
+      z-index: 1;
+    }
+    thead tr:first-child th:first-child {
+      background: var(--panel);
+    }
+    tr.group th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    /* The label of a group stays at the left, as the headers of the rows
+       do, when the table is scrolled sideways. */
+    tr.group th .label {
+      display: inline-block;
+      left: 14px;
+      position: sticky;
+    }
+    /* The algorithms of webpqc which are not in the Web Cryptography API
+       yet. */
+    tr.group.unspecified small {
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    th[scope="row"].unspecified {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .first {
+      border-left: 1px solid var(--line);
+    }
+    .you {
+      background: var(--you);
+    }
+    td.plain {
+      padding: 6px 6px;
+    }
+    td button {
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      min-width: 64px;
+      padding: 6px 4px;
+      width: 100%;
+    }
+    td button:hover {
+      background: var(--cell-hover);
+    }
+    td button:focus-visible,
+    td button[aria-pressed="true"] {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .cell {
+      border-radius: 999px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 56px;
+      padding: 2px 9px;
+    }
+    .yes {
+      background: var(--yes-bg);
+      color: var(--yes-fg);
+    }
+    .partial {
+      background: var(--partial-bg);
+      color: var(--partial-fg);
+    }
+    .ts {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .no,
+    .unknown {
+      background: var(--no-bg);
+      color: var(--no-fg);
+    }
+    .none {
+      color: var(--muted);
+    }
+    .fail {
+      background: var(--fail-bg);
+      color: var(--fail-fg);
+    }
+    .legend {
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 13px;
+      gap: 8px 18px;
+      margin: 0 0 8px;
+      max-width: none;
+    }
+    .detail {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin: 10px 0 0;
+      min-height: 48px;
+      padding: 12px 16px;
+    }
+    /* Nothing until a cell is selected. */
+    .detail:empty {
+      display: none;
+    }
+    .detail h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+    }
+    .detail ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .detail li {
+      margin: 3px 0;
+    }
+    .detail .error,
+    .detail .skipped {
+      color: var(--muted);
+    }
+    .detail .operations li {
+      margin: 5px 0;
+    }
+    .detail .operations .cell {
+      margin-right: 4px;
+      min-width: 86px;
+      text-align: center;
+    }
+    footer {
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 56px;
+      padding-top: 20px;
+      text-align: center;
+    }
+    footer p {
+      margin: 0 0 8px;
+    }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="#" aria-hidden="true">
+          <img src="./webpqc-logo.png" alt="webpqc" width="48" height="36" />
+          <span data-l="en">State of PQC in Web Runtimes</span>
+          <span data-l="ja"><span class="nobr">Web ランタイムの</span><wbr /><span class="nobr">耐量子暗号 (PQC)</span> <span class="nobr">サポート状況</span></span>
+        </a>
+        <div class="actions">
+        <div class="lang-menu">
+          <button
+            class="lang"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="lang-list"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16Zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8ZM12 19.96A14.08 14.08 0 0 1 10.09 16h3.82A14.08 14.08 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
+              />
+            </svg>
+            <span data-l="en">English</span>
+            <span data-l="ja">日本語</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9 12 15.5Z" />
+            </svg>
+          </button>
+          <ul id="lang-list" class="menu" role="menu" hidden>
+            <li role="none">
+              <button type="button" role="menuitemradio" data-value="auto">
+                <span data-l="en">Auto (browser)</span>
+                <span data-l="ja">自動（ブラウザの設定）</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" data-value="en" lang="en">
+                English
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitemradio" data-value="ja" lang="ja">
+                日本語
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button
+          class="theme"
+          type="button"
+          aria-label="Switch to the light theme"
+          title="Switch to the light theme"
+        >
+          <svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM3.51 4.93l1.42-1.42 2.12 2.13-1.41 1.41L3.5 4.93Zm12.73 12.73 1.41-1.41 2.13 2.12-1.42 1.42-2.12-2.13Zm2.12-14.15 1.42 1.42-2.13 2.12-1.41-1.41 2.12-2.13ZM5.64 16.24l1.41 1.41-2.12 2.13-1.42-1.42 2.13-2.12ZM23 11v2h-3v-2h3ZM4 11v2H1v-2h3Z"
+            />
+          </svg>
+          <svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+            />
+          </svg>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/dajiaji/webpqc"
+          aria-label="webpqc on GitHub"
+          title="webpqc on GitHub"
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            />
+          </svg>
+        </a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <picture class="hero-logo">
+          <source srcset="./webpqc-logo-hero.webp" type="image/webp" />
+          <img
+            src="./webpqc-logo.png"
+            alt="webpqc"
+            width="720"
+            height="540"
+          />
+        </picture>
+        <div class="hero-text">
+        <h1>
+          <span data-l="en">State of PQC in Web Runtimes</span>
+          <span data-l="ja"><span class="nobr">Web ランタイムの</span><wbr /><span class="nobr">耐量子暗号 (PQC)</span> <span class="nobr">サポート状況</span></span>
+        </h1>
+        <p class="lead" data-l="en">
+          This page tracks the state of post-quantum cryptography (PQC) across
+          web runtimes, including browsers, server-side and edge JavaScript
+          runtimes. It provides an overview of
+          <a href="https://wicg.github.io/webcrypto-modern-algos/">native PQC support in the Web Cryptography API</a>,
+          how <a href="https://github.com/dajiaji/webpqc">webpqc</a> leverages native implementations and
+          falls back to pure TypeScript, as well as comparisons of
+          cryptographic performance and application bundle sizes.
+        </p>
+        <p class="meta" data-l="en">
+          All data is collected through automated testing and benchmarking in
+          <a href="https://github.com/dajiaji/webpqc/blob/main/.github/workflows/ci_browsers.yml">webpqc's CI</a> and updated weekly.
+        </p>
+        <p class="lead" data-l="ja">
+          Web ブラウザやサーバーサイド、エッジの JavaScript
+          ランタイムを横断して、耐量子暗号（PQC）の対応状況をトラッキングしています。<a
+            href="https://wicg.github.io/webcrypto-modern-algos/">Web Cryptography API におけるネイティブの PQC 対応状況</a>、<a
+            href="https://github.com/dajiaji/webpqc"
+          >webpqc</a>
+          によるネイティブ実装の利用と TypeScript
+          実装へのフォールバック状況に加え、暗号処理のパフォーマンスやアプリケーションのバンドルサイズの比較も掲載しています。
+        </p>
+        <p class="meta" data-l="ja">
+          掲載データは <a href="https://github.com/dajiaji/webpqc/blob/main/.github/workflows/ci_browsers.yml">webpqc の CI</a>
+          による自動テストおよびベンチマークで得られた実測値で、<span class="nobr"
+          >毎週更新されます。</span>
+        </p>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Status">
+        <button
+          type="button"
+          role="tab"
+          id="tab-webcrypto"
+          aria-controls="webcrypto"
+          aria-selected="true"
+        >
+          <span data-l="en">Web Crypto support</span>
+          <span data-l="ja">Web Crypto サポート状況</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-webpqc"
+          aria-controls="webpqc"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-l="en">webpqc support</span>
+          <span data-l="ja">webpqc サポート状況</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-bundle"
+          aria-controls="bundle"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-l="en">Bundle size</span>
+          <span data-l="ja">バンドルサイズ</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-perf"
+          aria-controls="perf"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-l="en">Performance</span>
+          <span data-l="ja">パフォーマンス</span>
+        </button>
+      </div>
+
+      <section id="webcrypto" role="tabpanel" aria-labelledby="tab-webcrypto">
+        <p data-l="en">
+          Whether each runtime supports post-quantum algorithms natively in its
+          Web Cryptography API, as checked by actually running them.
+        </p>
+        <p data-l="ja">
+          各ランタイムの Web Cryptography API が耐量子暗号アルゴリズムにネイティブで対応しているかを、実際に動かして確認した結果です。
+        </p>
+        <p class="legend" data-l="en">
+          <span><span class="cell yes">✓ yes</span> every check passed</span>
+          <span><span class="cell partial">◐ partial</span> only some checks
+            passed</span>
+          <span><span class="cell no">✕ no</span> no check passed</span>
+          <span><span class="cell none">—</span> not in the API yet (the
+            names in gray)</span>
+        </p>
+        <p class="legend" data-l="ja">
+          <span><span class="cell yes">✓ yes</span> すべてのチェックに合格</span>
+          <span><span class="cell partial">◐ partial</span> 一部のチェックだけ合格</span>
+          <span><span class="cell no">✕ no</span> 合格したチェックなし</span>
+          <span><span class="cell none">—</span> まだ API にない（名前が灰色のもの）</span>
+        </p>
+
+        <h2>Browsers</h2>
+        <div class="scroll">
+          <table id="native-browsers"></table>
+        </div>
+        <div id="detail-browsers" class="detail" aria-live="polite"></div>
+
+        <h2>Server Runtimes</h2>
+        <div class="scroll">
+          <table id="native-servers"></table>
+        </div>
+        <div id="detail-servers" class="detail" aria-live="polite"></div>
+      </section>
+
+      <section
+        id="webpqc"
+        role="tabpanel"
+        aria-labelledby="tab-webpqc"
+        hidden
+      >
+        <p data-l="en">
+          Whether webpqc works on each runtime, and whether it uses the native
+          Web Cryptography API or its own TypeScript implementation there.
+        </p>
+        <p data-l="ja">
+          webpqc が各ランタイムで動くか、またネイティブの Web Cryptography API と自前の TypeScript 実装のどちらを使うかを、実際に動かして確認した結果です。
+        </p>
+        <p class="legend" data-l="en">
+          <span><span class="cell yes">✓ supported</span> supported (all via Web Crypto)</span>
+          <span><span class="cell partial">✓ supported</span>
+            supported (partly via Web Crypto)</span>
+          <span><span class="cell ts">✓ supported</span>
+            supported (via the TypeScript implementation)</span>
+          <span><span class="cell none">✕ not supported</span> not
+            supported</span>
+          <span><span class="cell fail">failed</span> error</span>
+          <span><span class="cell unknown">not run</span> not run</span>
+        </p>
+        <p class="legend" data-l="ja">
+          <span><span class="cell yes">✓ supported</span> サポート (全て Web Crypto 利用)</span>
+          <span><span class="cell partial">✓ supported</span> サポート (一部 Web Crypto 利用)</span>
+          <span><span class="cell ts">✓ supported</span> サポート (TypeScript 実装利用)</span>
+          <span><span class="cell none">✕ not supported</span> 未サポート</span>
+          <span><span class="cell fail">failed</span> エラー</span>
+          <span><span class="cell unknown">not run</span> 未実行</span>
+        </p>
+
+        <h2>Browsers</h2>
+        <div class="scroll">
+          <table id="webpqc-browsers"></table>
+        </div>
+        <div id="webpqc-detail-browsers" class="detail" aria-live="polite"></div>
+
+        <h2>Server Runtimes</h2>
+        <div class="scroll">
+          <table id="webpqc-servers"></table>
+        </div>
+        <div id="webpqc-detail-servers" class="detail" aria-live="polite"></div>
+      </section>
+
+      <section
+        id="bundle"
+        role="tabpanel"
+        aria-labelledby="tab-bundle"
+        hidden
+      >
+        <p data-l="en">
+          The size of a minimal application doing one operation, bundled and
+          minified with esbuild: with webpqc, with the Web Cryptography API
+          alone, and with
+          <a href="https://github.com/open-quantum-safe/liboqs-js"
+          ><code>@oqs/liboqs-js</code></a> (WebAssembly).
+        </p>
+        <p data-l="ja">
+          一つの操作だけを行う最小のアプリケーションを esbuild でバンドル・minify したサイズを、webpqc・Web Cryptography API のみ・<a href="https://github.com/open-quantum-safe/liboqs-js"
+          ><code>@oqs/liboqs-js</code></a>（WebAssembly）で比べたものです。
+        </p>
+        <div class="switch" role="group" aria-label="Compression">
+          <button type="button" data-compression="min">
+            minified
+          </button>
+          <button type="button" data-compression="gzip">
+            gzip
+          </button>
+          <button type="button" data-compression="brotli">
+            brotli
+          </button>
+        </div>
+        <div class="scroll">
+          <table id="bundle-sizes" class="sizes"></table>
+        </div>
+      </section>
+
+      <section
+        id="perf"
+        role="tabpanel"
+        aria-labelledby="tab-perf"
+        hidden
+      >
+        <p data-l="en">
+          Operations per second of webpqc, in TypeScript and delegating to the
+          Web Cryptography API, and of
+          <a href="https://github.com/open-quantum-safe/liboqs-js"
+          ><code>@oqs/liboqs-js</code></a> (WebAssembly), on the runtime chosen
+          below.
+        </p>
+        <p data-l="ja">
+          下で選んだランタイムでの、webpqc（TypeScript 実装と Web Cryptography API への委譲）と <a href="https://github.com/open-quantum-safe/liboqs-js"
+          ><code>@oqs/liboqs-js</code></a>（WebAssembly）の 1 秒あたりの処理回数です。
+        </p>
+        <div class="switch" role="group" aria-label="Runtime" data-perf-switch>
+          <button type="button" data-runtime="chrome">
+            Chrome
+          </button>
+          <button type="button" data-runtime="node">
+            Node.js
+          </button>
+          <button type="button" data-runtime="deno">
+            Deno
+          </button>
+          <button type="button" data-runtime="bun">
+            Bun
+          </button>
+        </div>
+        <div class="scroll">
+          <table id="perf-speeds" class="sizes"></table>
+        </div>
+      </section>
+
+      <footer>
+        <p data-l="en">
+          The source of this page is in
+          <a href="https://github.com/dajiaji/webpqc">webpqc/status</a>.
+        </p>
+        <p data-l="ja">
+          本ページのソースは
+          <a href="https://github.com/dajiaji/webpqc">webpqc/status</a>
+          にあります。
+        </p>
+        <p>
+          © 2026 AJITOMI Daisuke (<a href="https://github.com/dajiaji"
+          >@dajiaji</a>)
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      {
+        const root = document.documentElement;
+        const theme = document.querySelector(".theme");
+        const lang = document.querySelector(".lang");
+        const menu = document.getElementById("lang-list");
+        const items = [...menu.querySelectorAll("[role=menuitemradio]")];
+        const TEXT = {
+          en: {
+            title: "State of PQC in Web Runtimes | webpqc",
+            light: "Switch to the light theme",
+            dark: "Switch to the dark theme",
+            lang: "Language",
+            tabs: "Status",
+            compression: "Compression",
+            runtime: "Runtime",
+          },
+          ja: {
+            title: "Web ランタイムの耐量子暗号 (PQC) サポート状況 | webpqc",
+            light: "ライトテーマに切り替え",
+            dark: "ダークテーマに切り替え",
+            lang: "言語",
+            tabs: "サポート状況",
+            compression: "圧縮",
+            runtime: "ランタイム",
+          },
+        };
+        const save = (key, value) => {
+          try {
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+          } catch {
+            // not kept
+          }
+        };
+        const chosen = () => {
+          try {
+            const value = localStorage.getItem("lang");
+            return value === "en" || value === "ja" ? value : null;
+          } catch {
+            return null;
+          }
+        };
+        const browserLang = () =>
+          (navigator.languages ?? [navigator.language])
+              .some((l) => /^ja\b/i.test(l ?? ""))
+            ? "ja"
+            : "en";
+        const update = () => {
+          const t = TEXT[root.dataset.lang] ?? TEXT.en;
+          const next = root.dataset.theme === "light" ? "dark" : "light";
+          theme.setAttribute("aria-label", t[next]);
+          theme.title = t[next];
+          lang.setAttribute("aria-label", t.lang);
+          lang.title = t.lang;
+          document.querySelector("[role=tablist]").setAttribute("aria-label", t.tabs);
+          document.querySelector(".switch:not([data-perf-switch])").setAttribute("aria-label", t.compression);
+          document.querySelector("[data-perf-switch]").setAttribute("aria-label", t.runtime);
+          const current = chosen() ?? "auto";
+          for (const item of items) {
+            item.setAttribute("aria-checked", String(item.dataset.value === current));
+          }
+          document.title = t.title;
+        };
+        const setLang = (value) => {
+          if (root.dataset.lang === value) return;
+          root.lang = root.dataset.lang = value;
+          update();
+          document.dispatchEvent(new Event("langchange"));
+        };
+        update();
+        theme.addEventListener("click", () => {
+          root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+          save("theme", root.dataset.theme);
+          update();
+        });
+        // The logo and the title of the header are shown once both the logo
+        // and the title of the page have gone under the header. Whether one
+        // has gone up is told by its top, not its bottom: the bottom of the
+        // logo is cut off by the hero, so that its box still reaches below
+        // the header when the part of it which is seen has gone.
+        const brand = document.querySelector(".brand");
+        const header = document.querySelector(".site-header");
+        const shown = new Map();
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            shown.set(
+              entry.target,
+              entry.isIntersecting ||
+                entry.boundingClientRect.top >= entry.rootBounds.top,
+            );
+          }
+          const gone = [...shown.values()].every((s) => !s);
+          brand.setAttribute("aria-hidden", String(!gone));
+        }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` });
+        for (const el of document.querySelectorAll("h1, .hero-logo img")) {
+          shown.set(el, true);
+          observer.observe(el);
+        }
+        brand.addEventListener("click", (e) => {
+          e.preventDefault();
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+        // The menu of the languages.
+        const open = (focus) => {
+          menu.hidden = false;
+          lang.setAttribute("aria-expanded", "true");
+          const checked = items.findIndex((i) => i.getAttribute("aria-checked") === "true");
+          if (focus) items[Math.max(checked, 0)].focus();
+        };
+        const close = (focus) => {
+          if (menu.hidden) return;
+          menu.hidden = true;
+          lang.setAttribute("aria-expanded", "false");
+          if (focus) lang.focus();
+        };
+        lang.addEventListener("click", () => {
+          if (menu.hidden) open(false);
+          else close(false);
+        });
+        lang.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            open(true);
+          }
+        });
+        menu.addEventListener("keydown", (e) => {
+          const i = items.indexOf(document.activeElement);
+          if (e.key === "Escape") {
+            e.preventDefault();
+            close(true);
+          } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const step = e.key === "ArrowDown" ? 1 : -1;
+            items[(i + step + items.length) % items.length].focus();
+          } else if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            items[e.key === "Home" ? 0 : items.length - 1].focus();
+          } else if (e.key === "Tab") {
+            close(false);
+          }
+        });
+        for (const item of items) {
+          item.addEventListener("click", () => {
+            const value = item.dataset.value;
+            save("lang", value === "auto" ? null : value);
+            close(true);
+            update();
+            setLang(value === "auto" ? browserLang() : value);
+          });
+        }
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".lang-menu")) close(false);
+        });
+        // The tabs. The one which is shown is kept in the fragment of the URL,
+        // so that a link can point at it.
+        const tabs = [...document.querySelectorAll("[role=tab]")];
+        const select = (tab, focus) => {
+          for (const other of tabs) {
+            const selected = other === tab;
+            other.setAttribute("aria-selected", String(selected));
+            other.tabIndex = selected ? 0 : -1;
+            document.getElementById(other.getAttribute("aria-controls"))
+              .hidden = !selected;
+          }
+          if (focus) tab.focus();
+        };
+        const fromHash = () => {
+          // The ids are ASCII: an unknown or malformed fragment matches none.
+          const id = location.hash.slice(1);
+          const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
+          if (tab) select(tab, false);
+        };
+        fromHash();
+        addEventListener("hashchange", fromHash);
+        tabs.forEach((tab, i) => {
+          tab.addEventListener("click", () => {
+            select(tab, false);
+            history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`);
+          });
+          tab.addEventListener("keydown", (e) => {
+            let next = null;
+            if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+            else if (e.key === "ArrowLeft") {
+              next = tabs[(i - 1 + tabs.length) % tabs.length];
+            } else if (e.key === "Home") next = tabs[0];
+            else if (e.key === "End") next = tabs[tabs.length - 1];
+            if (next === null) return;
+            e.preventDefault();
+            select(next, true);
+            history.replaceState(null, "", `#${next.getAttribute("aria-controls")}`);
+          });
+        });
+        // Follow the browser until a language is chosen on the page.
+        addEventListener("languagechange", () => {
+          if (chosen() === null) setLang(browserLang());
+        });
+      }
+    </script>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>
