@@ -1,8 +1,955 @@
 {
   "runtimes": {
+    "safari": {
+      "probeVersion": 13,
+      "probedAt": "2026-12-28T10:44:01.144Z",
+      "runtime": {
+        "name": "Safari",
+        "version": "27.2"
+      },
+      "features": {
+        "ML-KEM-512": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-KEM-768": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-KEM-1024": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-44": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-65": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-87": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-128s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-128f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-192s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-192f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-256s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-256f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-128s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-128f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-192s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-192f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-256s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-256f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "NotSupportedError: The operation is not supported.",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-private)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM768-X25519": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "importKey (raw-seed)": "TypeError: Argument 1 ('format') to SubtleCrypto.importKey must be one of: \"raw\", \"spki\", \"pkcs8\", \"jwk\"",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM768-P256": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "HybridKemError: Data provided to an operation does not meet requirements",
+            "importKey (raw-seed)": "HybridKemError: Data provided to an operation does not meet requirements",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM1024-P384": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: Type error",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "HybridKemError: Data provided to an operation does not meet requirements",
+            "importKey (raw-seed)": "HybridKemError: Data provided to an operation does not meet requirements",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "encapsulateBits / decapsulateBits": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "encapsulateKey / decapsulateKey": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "getPublicKey": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "SubtleCrypto.supports": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        }
+      },
+      "webpqc": {
+        "ML-KEM-512": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-KEM-768": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-KEM-1024": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-44": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-65": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-87": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-128s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-128f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-192s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-192f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-256s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-256f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-128s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-128f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-192s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-192f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-256s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-256f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "note": "NotSupportedError: The operation is not supported."
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "MLKEM768-X25519": {
+          "works": true,
+          "native": "partial",
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "components",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": true
+              }
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "components",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": true
+              }
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "components",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": true
+              }
+            }
+          }
+        },
+        "MLKEM768-P256": {
+          "works": false,
+          "native": null,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "failed",
+              "note": "HybridKemError: Data provided to an operation does not meet requirements"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "not-run"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "not-run"
+            }
+          },
+          "error": "HybridKemError: Data provided to an operation does not meet requirements"
+        },
+        "MLKEM1024-P384": {
+          "works": false,
+          "native": null,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "failed",
+              "note": "HybridKemError: Data provided to an operation does not meet requirements"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "not-run"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "not-run"
+            }
+          },
+          "error": "HybridKemError: Data provided to an operation does not meet requirements"
+        },
+        "FN-DSA-512": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "sign": {
+              "by": "typescript"
+            },
+            "verify": {
+              "by": "typescript"
+            }
+          }
+        },
+        "FN-DSA-1024": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "sign": {
+              "by": "typescript"
+            },
+            "verify": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-1": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-3": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-5": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        }
+      }
+    },
     "node-24": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:13:08.273Z",
+      "probedAt": "2026-12-28T11:41:43.551Z",
       "runtime": {
         "name": "Node.js",
         "version": "24.24.0"
@@ -963,7 +1910,7 @@
     },
     "node-22": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:13:53.870Z",
+      "probedAt": "2026-12-28T11:42:21.716Z",
       "runtime": {
         "name": "Node.js",
         "version": "22.24.0"
@@ -1915,7 +2862,7 @@
     },
     "electron": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:14:41.444Z",
+      "probedAt": "2026-12-28T11:43:01.309Z",
       "runtime": {
         "name": "Electron",
         "version": "45.7.0"
@@ -2889,10 +3836,10 @@
     },
     "deno": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:16:54.881Z",
+      "probedAt": "2026-12-28T11:44:43.878Z",
       "runtime": {
         "name": "Deno",
-        "version": "2.9.9"
+        "version": "2.9.10"
       },
       "features": {
         "ML-KEM-512": {
@@ -3871,7 +4818,7 @@
     },
     "bun": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:17:41.223Z",
+      "probedAt": "2026-12-28T11:45:19.047Z",
       "runtime": {
         "name": "Bun",
         "version": "1.5.0"
@@ -4860,7 +5807,7 @@
     },
     "llrt": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T11:18:30.246Z",
+      "probedAt": "2026-12-28T11:45:59.092Z",
       "runtime": {
         "name": "LLRT",
         "version": "0.10.0-beta"
@@ -5809,7 +6756,7 @@
     },
     "workerd": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T12:20:55.571Z",
+      "probedAt": "2026-12-28T12:33:01.360Z",
       "runtime": {
         "name": "Cloudflare Workers",
         "version": "workerd 1.20261214.1"
@@ -6776,7 +7723,7 @@
     },
     "workerd-flag": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T12:21:44.918Z",
+      "probedAt": "2026-12-28T12:33:40.498Z",
       "runtime": {
         "name": "Cloudflare Workers",
         "version": "workerd 1.20261214.1",
@@ -7753,9 +8700,941 @@
         }
       }
     },
+    "fastly": {
+      "probeVersion": 13,
+      "probedAt": "2026-12-28T12:34:50.957Z",
+      "runtime": {
+        "name": "Fastly Compute",
+        "version": "js-compute 4.4.2 (viceroy 0.23.0)"
+      },
+      "features": {
+        "ML-KEM-512": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-KEM-768": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-KEM-1024": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-44": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-65": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "ML-DSA-87": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-128s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-128f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-192s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-192f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-256s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHA2-256f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-128s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-128f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-192s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-192f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-256s": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "SLH-DSA-SHAKE-256f": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-private)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-private)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "sign": null,
+            "verify": null,
+            "sign (context)": null,
+            "verify (context)": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM768-X25519": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "importKey (raw-seed)": "NotSupportedError: crypto.subtle.importkey: Provided format parameter is not supported. Supported formats are: 'spki', 'pkcs8', 'jwk', and 'raw'",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM768-P256": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "HybridKemError: Supplied algorithm is not yet supported",
+            "importKey (raw-seed)": "HybridKemError: Supplied algorithm is not yet supported",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "MLKEM1024-P384": {
+          "native": "no",
+          "checks": {
+            "generateKey": "TypeError: t13.generateKey is not a function",
+            "exportKey (raw-public)": null,
+            "exportKey (raw-seed)": null,
+            "importKey (raw-public)": "HybridKemError: Supplied algorithm is not yet supported",
+            "importKey (raw-seed)": "HybridKemError: Supplied algorithm is not yet supported",
+            "encapsulateBits": null,
+            "decapsulateBits": null,
+            "interoperates with webpqc": null
+          }
+        },
+        "encapsulateBits / decapsulateBits": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "encapsulateKey / decapsulateKey": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "getPublicKey": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        },
+        "SubtleCrypto.supports": {
+          "native": "no",
+          "checks": {
+            "available": false,
+            "works": null
+          }
+        }
+      },
+      "webpqc": {
+        "ML-KEM-512": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-KEM-768": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-KEM-1024": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-44": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-65": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "ML-DSA-87": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-128s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-128f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-192s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-192f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-256s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHA2-256f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-128s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-128f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-192s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-192f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-256s": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "SLH-DSA-SHAKE-256f": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript"
+            },
+            "sign": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify": {
+              "method": "verify",
+              "by": "typescript"
+            },
+            "sign-context": {
+              "method": "sign",
+              "by": "typescript"
+            },
+            "verify-context": {
+              "method": "verify",
+              "by": "typescript"
+            }
+          }
+        },
+        "MLKEM768-X25519": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "typescript",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": false
+              }
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "typescript",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": false
+              }
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "typescript",
+              "components": {
+                "ML-KEM-768": false,
+                "X25519": false
+              }
+            }
+          }
+        },
+        "MLKEM768-P256": {
+          "works": false,
+          "native": null,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "failed",
+              "note": "HybridKemError: Supplied algorithm is not yet supported"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "not-run"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "not-run"
+            }
+          },
+          "error": "HybridKemError: Supplied algorithm is not yet supported"
+        },
+        "MLKEM1024-P384": {
+          "works": false,
+          "native": null,
+          "operations": {
+            "keygen": {
+              "method": "generateKey",
+              "by": "failed",
+              "note": "HybridKemError: Supplied algorithm is not yet supported"
+            },
+            "encap": {
+              "method": "encapsulateBits",
+              "by": "not-run"
+            },
+            "decap": {
+              "method": "decapsulateBits",
+              "by": "not-run"
+            }
+          },
+          "error": "HybridKemError: Supplied algorithm is not yet supported"
+        },
+        "FN-DSA-512": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "sign": {
+              "by": "typescript"
+            },
+            "verify": {
+              "by": "typescript"
+            }
+          }
+        },
+        "FN-DSA-1024": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "sign": {
+              "by": "typescript"
+            },
+            "verify": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-1": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-3": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        },
+        "HQC-5": {
+          "works": true,
+          "native": false,
+          "operations": {
+            "keygen": {
+              "by": "typescript"
+            },
+            "encap": {
+              "by": "typescript"
+            },
+            "decap": {
+              "by": "typescript"
+            }
+          }
+        }
+      }
+    },
     "chrome": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:22:55.566Z",
+      "probedAt": "2026-12-28T14:09:33.019Z",
       "runtime": {
         "name": "Chrome",
         "version": "159.0.8154.112"
@@ -8731,7 +10610,7 @@
     },
     "edge": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:23:41.950Z",
+      "probedAt": "2026-12-28T14:10:09.282Z",
       "runtime": {
         "name": "Edge",
         "version": "159.0.4402.72"
@@ -9707,7 +11586,7 @@
     },
     "chromium": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:24:28.576Z",
+      "probedAt": "2026-12-28T14:10:46.494Z",
       "runtime": {
         "name": "Chromium",
         "version": "160.0.8195.19"
@@ -10683,7 +12562,7 @@
     },
     "firefox": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:25:18.745Z",
+      "probedAt": "2026-12-28T14:11:26.636Z",
       "runtime": {
         "name": "Firefox",
         "version": "162.0"
@@ -11650,7 +13529,7 @@
     },
     "webkit": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:26:43.396Z",
+      "probedAt": "2026-12-28T14:12:30.939Z",
       "runtime": {
         "name": "WebKit",
         "version": "27.2"
@@ -12617,7 +14496,7 @@
     },
     "servo": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:27:26.688Z",
+      "probedAt": "2026-12-28T14:13:05.397Z",
       "runtime": {
         "name": "Servo",
         "version": "0.9.0"
@@ -13592,10 +15471,10 @@
     },
     "ladybird": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:28:44.785Z",
+      "probedAt": "2026-12-28T14:14:03.586Z",
       "runtime": {
         "name": "Ladybird",
-        "version": "2026.51.1"
+        "version": "2026.52.1"
       },
       "features": {
         "ML-KEM-512": {
@@ -13881,46 +15760,46 @@
           "supports": false
         },
         "MLKEM768-X25519": {
-          "native": "no",
+          "native": "yes",
           "checks": {
-            "generateKey": "NotSupportedError: Algorithm 'MLKEM768-X25519' is not supported for operation 'generateKey'",
-            "exportKey (raw-public)": null,
-            "exportKey (raw-seed)": null,
-            "importKey (raw-public)": "NotSupportedError: Algorithm 'MLKEM768-X25519' is not supported for operation 'importKey'",
-            "importKey (raw-seed)": "NotSupportedError: Algorithm 'MLKEM768-X25519' is not supported for operation 'importKey'",
-            "encapsulateBits": null,
-            "decapsulateBits": null,
-            "interoperates with webpqc": null
+            "generateKey": true,
+            "exportKey (raw-public)": true,
+            "exportKey (raw-seed)": true,
+            "importKey (raw-public)": true,
+            "importKey (raw-seed)": true,
+            "encapsulateBits": true,
+            "decapsulateBits": true,
+            "interoperates with webpqc": true
           },
-          "supports": false
+          "supports": true
         },
         "MLKEM768-P256": {
-          "native": "no",
+          "native": "yes",
           "checks": {
-            "generateKey": "NotSupportedError: Algorithm 'MLKEM768-P256' is not supported for operation 'generateKey'",
-            "exportKey (raw-public)": null,
-            "exportKey (raw-seed)": null,
-            "importKey (raw-public)": "NotSupportedError: Algorithm 'MLKEM768-P256' is not supported for operation 'importKey'",
-            "importKey (raw-seed)": "NotSupportedError: Algorithm 'MLKEM768-P256' is not supported for operation 'importKey'",
-            "encapsulateBits": null,
-            "decapsulateBits": null,
-            "interoperates with webpqc": null
+            "generateKey": true,
+            "exportKey (raw-public)": true,
+            "exportKey (raw-seed)": true,
+            "importKey (raw-public)": true,
+            "importKey (raw-seed)": true,
+            "encapsulateBits": true,
+            "decapsulateBits": true,
+            "interoperates with webpqc": true
           },
-          "supports": false
+          "supports": true
         },
         "MLKEM1024-P384": {
-          "native": "no",
+          "native": "yes",
           "checks": {
-            "generateKey": "NotSupportedError: Algorithm 'MLKEM1024-P384' is not supported for operation 'generateKey'",
-            "exportKey (raw-public)": null,
-            "exportKey (raw-seed)": null,
-            "importKey (raw-public)": "NotSupportedError: Algorithm 'MLKEM1024-P384' is not supported for operation 'importKey'",
-            "importKey (raw-seed)": "NotSupportedError: Algorithm 'MLKEM1024-P384' is not supported for operation 'importKey'",
-            "encapsulateBits": null,
-            "decapsulateBits": null,
-            "interoperates with webpqc": null
+            "generateKey": true,
+            "exportKey (raw-public)": true,
+            "exportKey (raw-seed)": true,
+            "importKey (raw-public)": true,
+            "importKey (raw-seed)": true,
+            "encapsulateBits": true,
+            "decapsulateBits": true,
+            "interoperates with webpqc": true
           },
-          "supports": false
+          "supports": true
         },
         "encapsulateBits / decapsulateBits": {
           "native": "yes",
@@ -14410,94 +16289,55 @@
         },
         "MLKEM768-X25519": {
           "works": true,
-          "native": "partial",
+          "native": true,
           "operations": {
             "keygen": {
               "method": "generateKey",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": false,
-                "X25519": true
-              },
-              "note": "NotSupportedError: Algorithm 'MLKEM768-X25519' is not supported for operation 'generateKey'"
+              "by": "native"
             },
             "encap": {
               "method": "encapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": true,
-                "X25519": true
-              }
+              "by": "native"
             },
             "decap": {
               "method": "decapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": true,
-                "X25519": true
-              }
+              "by": "native"
             }
           }
         },
         "MLKEM768-P256": {
           "works": true,
-          "native": "partial",
+          "native": true,
           "operations": {
             "keygen": {
               "method": "generateKey",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": false,
-                "ECDH P-256": true
-              },
-              "note": "NotSupportedError: Algorithm 'MLKEM768-P256' is not supported for operation 'generateKey'"
+              "by": "native"
             },
             "encap": {
               "method": "encapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": true,
-                "ECDH P-256": true
-              }
+              "by": "native"
             },
             "decap": {
               "method": "decapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-768": true,
-                "ECDH P-256": true
-              }
+              "by": "native"
             }
           }
         },
         "MLKEM1024-P384": {
           "works": true,
-          "native": "partial",
+          "native": true,
           "operations": {
             "keygen": {
               "method": "generateKey",
-              "by": "components",
-              "components": {
-                "ML-KEM-1024": false,
-                "ECDH P-384": true
-              },
-              "note": "NotSupportedError: Algorithm 'MLKEM1024-P384' is not supported for operation 'generateKey'"
+              "by": "native"
             },
             "encap": {
               "method": "encapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-1024": true,
-                "ECDH P-384": true
-              }
+              "by": "native"
             },
             "decap": {
               "method": "decapsulateBits",
-              "by": "components",
-              "components": {
-                "ML-KEM-1024": true,
-                "ECDH P-384": true
-              }
+              "by": "native"
             }
           }
         },
@@ -14580,7 +16420,7 @@
     },
     "node-26": {
       "probeVersion": 13,
-      "probedAt": "2026-12-21T14:29:48.527Z",
+      "probedAt": "2026-12-28T14:14:50.930Z",
       "runtime": {
         "name": "Node.js",
         "version": "26.15.0"
